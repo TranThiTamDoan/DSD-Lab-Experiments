@@ -5,9 +5,9 @@
 ![Status](https://img.shields.io/badge/Labs_Completed-8%2F8_%2B_HW-2E7D32?style=flat-square)
 ![HDL](https://img.shields.io/badge/HDL-Verilog_%7C_VHDL-4A5568?style=flat-square)
 ![FPGA](https://img.shields.io/badge/Target_FPGA-DE2--115_%7C_DE10--Standard-0070C0?style=flat-square)
-[![GitHub Pages](https://img.shields.io/badge/Live_Portfolio-GitHub_Pages-10B981?style=flat-square)](https://ann1507200.github.io/DSD-Lab-EEEEIU22089/)
+[![GitHub Pages](https://img.shields.io/badge/Live_Portfolio-GitHub_Pages-10B981?style=flat-square)](https://tranthitamdoan.github.io/DSD-Lab-EEEEIU22089/)
 
-> **Live Web Presentation:** View the formatted coursework dashboard at **[https://ann1507200.github.io/DSD-Lab-EEEEIU22089/](https://ann1507200.github.io/DSD-Lab-EEEEIU22089/)**
+> **Live Web Presentation:** View the formatted coursework dashboard at **[https://tranthitamdoan.github.io/DSD-Lab-EEEEIU22089/](https://tranthitamdoan.github.io/DSD-Lab-EEEEIU22089/)**
 
 Complete HDL source code, self-checking simulation testbenches, Quartus Prime FPGA projects, compiled bitstreams (`.sof`), and verified laboratory reports for **Digital System Design Laboratory (Labs 1–8 and Lab 3 Homework)** at the School of Electrical Engineering, International University – VNU-HCMC.
 
@@ -31,7 +31,7 @@ Complete HDL source code, self-checking simulation testbenches, Quartus Prime FP
 
 | Lab # | Topic / Title | Key Deliverables (Code, Reports, Bitstreams) | Status | Direct Links |
 | :---: | :--- | :--- | :---: | :--- |
-| **Lab 01** | Basic Combinational Logic Circuits (Gates, Half/Full/4-Bit Adders, 2:1, 4:1, 16:1 MUX) | Report (`.pdf`, `.docx` with all Verilog HDL & 7 board photos), 7 `.sof` bitstreams *(note: standalone `.v` files are documented inside the report, not stored separately)* | ⚠️ Partial (No standalone `.v` files) | [Folder](./Lab01/) · [PDF Report](./Lab01/Lab01_EEEEIU22089.pdf) |
+| **Lab 01** | Basic Combinational Logic Circuits (Gates, Half/Full/4-Bit Adders, 2:1, 4:1, 16:1 MUX) | 26 Verilog files (`code/`: Dataflow, Behavioral, Structural & DE2-115 top modules), 7 `.sof` bitstreams, Report (`.pdf`, `.docx` with 7 board photos) | ✅ Completed | [Folder](./Lab01/) · [PDF Report](./Lab01/Lab01_EEEEIU22089.pdf) |
 | **Lab 02** | Arithmetic, Display & Sequential Building Blocks (7-Seg, ALU, Flip-Flops, Counters, Shift Registers, LFSR, Mixed Verilog/VHDL) | 7 Verilog files (`.v`), 1 VHDL file (`.vhd`), Quartus project (`.qpf`/`.qsf`/`.sdc`), Report (`.pdf`, `.docx`) | ✅ Completed | [Folder](./Lab02/) · [PDF Report](./Lab02/DSD_Lab2_Report_EEEEIU22089.pdf) |
 | **Lab 03** | Finite State Machines, Controller/Datapath & Memories (Synchronizer, Moore/Mealy FSMs, Traffic Light, ROM, RAM) | Verilog + VHDL RTL & testbench (`.v`, `.vhd`), 6 Quartus projects (`.qpf`/`.qsf`/`.sdc`), Report (`.pdf`, `.docx`) | ✅ Completed | [Folder](./Lab03/) · [PDF Report](./Lab03/DSD_Lab3_EEEEIU22089.pdf) |
 | **Lab 03 HW** | Gate-Level Design & Simulation of Basic Combinational and Sequential Circuits (53 Exercises: A1–G2) | 112 Verilog designs & self-checking testbenches (`design/`, `tb/`, `run.sh`), Report (`.pdf`, `.docx`) | ✅ Completed | [Folder](./Lab03_HW/) · [PDF Report](./Lab03_HW/DSD_Lab3_HW_Report_EEEEIU22089.pdf) |
@@ -54,6 +54,7 @@ Complete HDL source code, self-checking simulation testbenches, Quartus Prime FP
 ├── Lab01/                      # Combinational Logic Circuits (DE2-115)
 │   ├── Lab01_EEEEIU22089.pdf
 │   ├── Lab01_EEEEIU22089.docx
+│   ├── code/                   # 26 Verilog files (DF, BH, GL/STRU & lab1_ex1..ex7.v)
 │   └── bitstreams/             # lab1_ex1.sof .. lab1_ex7.sof
 ├── Lab02/                      # Arithmetic, Display & Sequential Blocks (DE10-Standard)
 │   ├── DSD_Lab2_Report_EEEEIU22089.pdf
