@@ -1,0 +1,63 @@
+# OS & Editor Junk
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Office Temporary / Lock Files
+~$*.docx
+~$*.xlsx
+~$*.pptx
+.~*.docx
+
+# Archives (tracked as unpacked source folders instead)
+*.rar
+*.zip
+*.7z
+*.tar.gz
+
+# Quartus Prime Build, Synthesis & Incremental Outputs
+db/
+incremental_db/
+output_files/
+simulation/
+greybox_tmp/
+*.qws
+*.rpt
+*.summary
+*.smsg
+*.done
+*.jdi
+*.pin
+*.pof
+*.sld
+*.sopcinfo
+*.bsf
+*.bak
+*.tmp
+*.log
+*.qdf
+hc_output/
+qdb/
+
+# Simulation & Waveform Artifacts (Icarus Verilog / ModelSim / GTKWave)
+*.vvp
+*.vcd
+*.wlf
+*.vstf
+transcript
+work/
+vsim.wlf
+
+# Python Cache
+__pycache__/
+*.py[cod]
+.pytest_cache/

@@ -1,0 +1,27 @@
+`timescale 1ns/1ps
+module tb_A3;
+  reg  a, b;
+  wire y_not;
+  wire y_or;
+  wire y_and;
+  wire y_nand;
+  wire y_xnor;
+  integer i, errors;
+  nor_universal dut (.a(a), .b(b), .y_not(y_not), .y_or(y_or), .y_and(y_and), .y_nand(y_nand), .y_xnor(y_xnor));
+
+  task show; begin
+    $display("%6t  %b  %b  |  %b  %b  %b  %b  %b", $time, a, b, y_not, y_or, y_and, y_nand, y_xnor);
+  end endtask
+
+  initial begin
+    $dumpfile("tb_A3.vcd"); $dumpvars(0, tb_A3);
+    $timeformat(-9, 0, " ns", 7);      
+    errors = 0;
+    $display("Exercise %s - student: Tran Thi Tam Doan, ID: EEEEIU22089", "A3");
+    $display("  time  a  b  |  y_not  y_or  y_and  y_nand  y_xnor");
+    for (i = 0; i < 4; i = i + 1) begin
+      {a, b} = i; #10; show;
+    end
+    $finish;
+  end
+endmodule
