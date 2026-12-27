@@ -1,6 +1,0 @@
-Verilog syntax and elaboration checked with pyslang 12.1.0.
-No Verilog errors except four expected references to the VHDL entity bcd_counter_vhd (unsupported by this Verilog checker).
-One signed/unsigned comparison warning in tick_gen.
-All 67 physical signals have unique pin assignments.
-Not compiled with Quartus; VHDL, timing, simulation and physical hardware still require verification.
-Corrected all 134 QSF assignment targets to bare node names (no literal braces), based on user Pin Planner evidence. Quartus recompile required.
