@@ -5,6 +5,9 @@
 ![Status](https://img.shields.io/badge/Labs_Completed-8%2F8_%2B_HW-2E7D32?style=flat-square)
 ![HDL](https://img.shields.io/badge/HDL-Verilog_%7C_VHDL-4A5568?style=flat-square)
 ![FPGA](https://img.shields.io/badge/Target_FPGA-DE2--115_%7C_DE10--Standard-0070C0?style=flat-square)
+[![GitHub Pages](https://img.shields.io/badge/Live_Portfolio-GitHub_Pages-10B981?style=flat-square)](https://ann1507200.github.io/DSD-Lab-EEEEIU22089/)
+
+> **Live Web Presentation:** View the formatted coursework dashboard at **[https://ann1507200.github.io/DSD-Lab-EEEEIU22089/](https://ann1507200.github.io/DSD-Lab-EEEEIU22089/)**
 
 Complete HDL source code, self-checking simulation testbenches, Quartus Prime FPGA projects, compiled bitstreams (`.sof`), and verified laboratory reports for **Digital System Design Laboratory (Labs 1–8 and Lab 3 Homework)** at the School of Electrical Engineering, International University – VNU-HCMC.
 

@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital System Design Laboratory — Trần Thị Tâm Đoan (EEEEIU22089)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0f294a;
+      --navy-mid: #1b365d;
+      --blue: #0070c0;
+      --blue-soft: #eef5fc;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --green-bg: #ecfdf5;
+      --green-text: #065f46;
+      --green-border: #a7f3d0;
+      --amber-bg: #fffbeb;
+      --amber-text: #92400e;
+      --amber-border: #fde68a;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 41, 74, 0.06), 0 4px 14px rgba(15, 41, 74, 0.04);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Hero Header */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 60%, #1d4e89 100%);
+      color: #ffffff;
+      padding: 3.5rem 1.5rem 3rem;
+      border-bottom: 4px solid var(--blue);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #93c5fd;
+      margin-bottom: 0.65rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero p.subtitle {
+      font-size: 1.02rem;
+      color: #dbeafe;
+      max-width: 780px;
+      margin-bottom: 1.5rem;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.75rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #f8fafc;
+      backdrop-filter: blur(4px);
+    }
+
+    .badge.highlight {
+      background: #10b981;
+      border-color: #34d399;
+      color: #ffffff;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.6rem 1.15rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: #ffffff;
+      color: var(--navy);
+    }
+    .btn-primary:hover {
+      background: #e2e8f0;
+      text-decoration: none;
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.18);
+      text-decoration: none;
+    }
+
+    main {
+      padding: 2.25rem 1.5rem 4rem;
+    }
+
+    /* Info & Stats Grid */
+    .top-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.5rem;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 2px solid var(--blue-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem 1.25rem;
+    }
+
+    .meta-item label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 0.15rem;
+    }
+
+    .meta-item .val {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85em;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+    }
+
+    .stat-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.95rem 1rem;
+    }
+
+    .stat-num {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .stat-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+      font-weight: 500;
+    }
+
+    /* Filter Bar */
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+    }
+
+    .filter-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .filter-btn.active {
+      background: var(--navy);
+      color: #ffffff;
+      border-color: var(--navy);
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 2rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 820px;
+    }
+
+    thead th {
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: left;
+      padding: 0.9rem 1rem;
+    }
+
+    tbody td {
+      padding: 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+      font-size: 0.89rem;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #f8fbff; }
+
+    .lab-id {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      color: var(--navy);
+      white-space: nowrap;
+      font-size: 0.86rem;
+    }
+
+    .lab-title {
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.25rem;
+    }
+
+    .lab-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .deliverable-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 500;
+      padding: 0.18rem 0.52rem;
+      border-radius: 6px;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.26rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .status-done {
+      background: var(--green-bg);
+      color: var(--green-text);
+      border: 1px solid var(--green-border);
+    }
+
+    .status-partial {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border: 1px solid var(--amber-border);
+    }
+
+    .link-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      min-width: 135px;
+    }
+
+    .action-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.34rem 0.7rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .link-pdf {
+      background: var(--blue-soft);
+      color: var(--blue);
+      border: 1px solid #bfdbfe;
+    }
+    .link-pdf:hover {
+      background: var(--blue);
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .link-folder {
+      background: var(--surface);
+      color: var(--navy);
+      border: 1px solid var(--border);
+    }
+    .link-folder:hover {
+      border-color: var(--navy);
+      background: #f1f5f9;
+      text-decoration: none;
+    }
+
+    /* Bottom 2-column section */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .tool-list {
+      list-style: none;
+      display: grid;
+      gap: 0.65rem;
+    }
+
+    .tool-list li {
+      display: flex;
+      gap: 0.6rem;
+      font-size: 0.89rem;
+    }
+
+    .tool-list strong {
+      color: var(--navy);
+      min-width: 115px;
+      flex-shrink: 0;
+    }
+
+    pre.code-block {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 1rem 1.1rem;
+      border-radius: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      overflow-x: auto;
+      line-height: 1.55;
+      margin-top: 0.5rem;
+    }
+
+    .note-box {
+      margin-top: 0.9rem;
+      padding: 0.75rem 0.95rem;
+      border-left: 3px solid var(--blue);
+      background: var(--blue-soft);
+      border-radius: 0 8px 8px 0;
+      font-size: 0.82rem;
+      color: var(--navy);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 1.75rem 1.5rem;
+      text-align: center;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 860px) {
+      .top-grid, .bottom-grid { grid-template-columns: 1fr; }
+      .meta-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="container">
+      <div class="eyebrow">International University – VNU-HCMC · School of Electrical Engineering</div>
+      <h1>Digital System Design Laboratory (Labs 1–8)</h1>
+      <p class="subtitle">
+        Verified Verilog/VHDL hardware designs, self-checking simulation suites, Quartus Prime projects, compiled Cyclone IV/V bitstreams, and formal laboratory reports progressing from basic logic gates to a 5-stage pipelined RISC-V (RV32I) processor on FPGA.
+      </p>
+      <div class="badge-row">
+        <span class="badge highlight">8/8 Labs + Lab 3 HW Submitted</span>
+        <span class="badge">Student ID: EEEEIU22089</span>
+        <span class="badge">Fall 2026</span>
+        <span class="badge">Verilog · VHDL · Python</span>
+        <span class="badge">DE2-115 &amp; DE10-Standard</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#overview">Inspect Lab Overview ↓</a>
+        <a class="btn btn-outline" href="https://github.com/Ann1507200/DSD-Lab-EEEEIU22089" target="_blank" rel="noopener">View GitHub Repository ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Metadata & Metrics -->
+    <section class="top-grid">
+      <div class="card">
+        <div class="card-title">Student &amp; Course Information</div>
+        <div class="meta-grid">
+          <div class="meta-item">
+            <label>Student Name</label>
+            <div class="val">Trần Thị Tâm Đoan</div>
+          </div>
+          <div class="meta-item">
+            <label>Student ID</label>
+            <div class="val mono">EEEEIU22089</div>
+          </div>
+          <div class="meta-item">
+            <label>Instructor</label>
+            <div class="val">Vo Minh Thanh, M.Eng</div>
+          </div>
+          <div class="meta-item">
+            <label>Semester / Term</label>
+            <div class="val">Fall 2026</div>
+          </div>
+          <div class="meta-item">
+            <label>FPGA Kits</label>
+            <div class="val">DE2-115 (Cyclone IV E) &amp; DE10-Standard (Cyclone V)</div>
+          </div>
+          <div class="meta-item">
+            <label>EDA Toolchain</label>
+            <div class="val">Quartus Prime Lite 25.1std · Icarus Verilog</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Repository Snapshot</div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-num">9</div>
+            <div class="stat-label">Verified Reports (PDF + DOCX)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">405+</div>
+            <div class="stat-label">Verilog &amp; VHDL Files</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">43</div>
+            <div class="stat-label">Compiled FPGA Bitstreams (.sof)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">100%</div>
+            <div class="stat-label">Relative-Path Quartus Projects</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lab Completion Overview -->
+    <section id="overview">
+      <div class="section-header">
+        <h2>Lab Completion Overview</h2>
+        <div class="filter-controls" role="group" aria-label="Filter labs by category">
+          <button class="filter-btn active" data-filter="all">All (9)</button>
+          <button class="filter-btn" data-filter="foundations">Foundations (Labs 1–3)</button>
+          <button class="filter-btn" data-filter="mips">MIPS Processors (Labs 4–7)</button>
+          <button class="filter-btn" data-filter="riscv">RISC-V (Lab 8)</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="lab-table">
+          <thead>
+            <tr>
+              <th style="width: 9%;">Lab #</th>
+              <th style="width: 31%;">Topic / Title</th>
+              <th style="width: 31%;">Key Deliverables</th>
+              <th style="width: 14%;">Status</th>
+              <th style="width: 15%;">Direct Links</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-cat="foundations">
+              <td class="lab-id">Lab 01</td>
+              <td>
+                <div class="lab-title">Basic Combinational Logic Circuits</div>
+                <div class="lab-sub">All Logic Gates, Half/Full/4-Bit Ripple Adders, 2:1, 4:1, 16:1 Multiplexers (DE2-115)</div>
+              </td>
+              <td>
+                <div class="deliverable-tags">
+                  <span class="tag">PDF + DOCX Report</span>
+                  <span class="tag">7 .sof Bitstreams</span>
+                  <span class="tag">7 Board Photos (in PDF)</span>
+                  <span class="tag">HDL in Report</span>
+                </div>
+              </td>
+              <td><span class="status-pill status-partial">⚠ Partial (No .v files)</span></td>
+              <td>
+                <div class="link-group">
+                  <a class="action-link link-pdf" href="./Lab01/Lab01_EEEEIU22089.pdf" target="_blank" rel="noopener">Open PDF Report</a>
+                  <a class="action-link link-folder" href="https://github.com/Ann1507200/DSD-Lab-EEEEIU22089/tree/main/Lab01" target="_blank" rel="noopener">Browse Folder ↗</a>
+                </div>
+              </td>
+            </tr>
+
+            <tr data-cat="foundations">
+              <td class="lab-id">Lab 02</td>
+              <td>
+                <div class="lab-title">Arithmetic, Display &amp; Sequential Building Blocks</div>
+                <div class="lab-sub">7-Segment Decoder, ALU with Flags, Latches/FFs, Counters, Shift Registers, LFSR, Mixed Verilog/VHDL</div>
+              </td>
+              <td>
+                <div class="deliverable-tags">
+                  <span class="tag">7 Verilog (.v)</span>
+                  <span class="tag">1 VHDL (.vhd)</span>
+                  <span class="tag">Quartus Project</span>
+                  <span class="tag">PDF + DOCX Report</span>
+                </div>
+              </td>
+              <td><span class="status-pill status-done">✓ Completed</span></td>
+              <td>
+                <div class="link-group">
+                  <a class="action-link link-pdf" href="./Lab02/DSD_Lab2_Report_EEEEIU22089.pdf" target="_blank" rel="noopener">Open PDF Report</a>
+                  <a class="action-link link-folder" href="https://github.com/Ann1507200/DSD-Lab-EEEEIU22089/tree/main/Lab02" target="_blank" rel="noopener">Browse Folder ↗</a>
+                </div>
+              </td>
+            </tr>
+
+            <tr data-cat="foundations">
+              <td class="lab-id">Lab 03</td>
+              <td>
+                <div class="lab-title">FSMs, Controller/Datapath &amp; Memories</div>
+                <div class="lab-sub">Synchronizer &amp; Edge Detector, Moore/Mealy FSMs, Traffic Light Controller, ROM Scroller, RAM Recorder</div>
+              </td>
+              <td>
+                <div class="deliverable-tags">
+                  <span class="tag">Verilog + VHDL</span>
+                  <span class="tag">Testbench</span>
+                  <span class="tag">6 Quartus Projects</span>
+                  <span class="tag">PDF + DOCX Report</span>
+                </div>
+              </td>
+              <td><span class="status-pill status-done">✓ Completed</span></td>
+              <td>
+                <div class="link-group">
+                  <a class="action-link link-pdf" href="./Lab03/DSD_Lab3_EEEEIU22089.pdf" target="_blank" rel="noopener">Open PDF Report</a>
+                  <a class="action-link link-folder" href="https://github.com/Ann1507200/DSD-Lab-EEEEIU22089/tree/main/Lab03" target="_blank" rel="noopener">Browse Folder ↗</a>
+                </div>
+              </td>
+            </tr>
+
+            <tr data-cat="foundations">
+              <td class="lab-id">Lab 03 HW</td>
+              <td>
+                <div class="lab-title">Gate-Level Combinational &amp; Sequential Design</div>
+                <div class="lab-sub">All 53 Exercises (A1–G2) based on Cavanagh with 58 Automated Self-Checking Testbenches</div>
+              </td>
+              <td>
+                <div class="deliverable-tags">
+                  <span class="tag">112 Verilog Files</span>
+                  <span class="tag">58 Testbenches</span>
+                  <span class="tag">run.sh Suite</span>
+                  <span class="tag">PDF + DOCX Report</span>
+                </div>
+              </td>
+              <td><span class="status-pill status-done">✓ Completed</span></td>
+              <td>
+                <div class="link-group">
+                  <a class="action-link link-pdf" href="./Lab03_HW/DSD_Lab3_HW_Report_EEEEIU22089.pdf" target="_blank" rel="noopener">Open PDF Report</a>
+                  <a class="action-link link-folder" href="https://github.com/Ann1507200/DSD-Lab-EEEEIU22089/tree/main/Lab03_HW" target="_blank" rel="noopener">Browse Folder ↗</a>
+                </div>
+              </td>
+            </tr>
+
+            <tr data-cat="mips">
+              <td class="lab-id">Lab 04</td>
+              <td>
+                <div class="lab-title">Building Blocks of the Single-Cycle Microprocessor</div>
+                <div class="lab-sub">Experiments E1–E10: PC, Adder, IMEM, Fetch, Sign-Ext, RegFile, ALU, DMEM, R-Type Datapath</div>
+              </td>
+              <td>
+                <div class="deliverable-tags">
+                  <span class="tag">47 Verilog Files</span>
+                  <span class="tag">MIPS Assembler</span>
+                  <span class="tag">10 .sof Bitstreams</span>
+                  <span class="tag">PDF + DOCX Report</span>
+                </div>
+              </td>
+              <td><span class="status-pill status-done">✓ Completed</span></td>
+              <td>
+                <div class="link-group">
+                  <a class="action-link link-pdf" href="./Lab04/Lab04_EEEEIU22089.pdf" target="_blank" rel="noopener">Open PDF Report</a>
+                  <a class="action-link link-folder" href="https://github.com/Ann1507200/DSD-Lab-EEEEIU22089/tree/main/Lab04" target="_blank" rel="noopener">Browse Folder ↗</a>
+                </div>
+              </td>
+            </tr>
+
+            <tr data-cat="mips">
+              <td class="lab-id">Lab 05</td>
+              <td>
+                <div class="lab-title">Single-Cycle MIPS Microprocessor</div>
+                <div class="lab-sub">Complete Single-Cycle Control + Datapath, Fibonacci &amp; Branch/Memory Assembly Benchmarks</div>
+              </td>
+              <td>
+                <div class="deliverable-tags">
+                  <span class="tag">46 Verilog Files</span>
+                  <span class="tag">8 ASM Programs</span>
+                  <span class="tag">6 .sof Bitstreams</span>
+                  <span class="tag">PDF + DOCX Report</span>
+                </div>
+              </td>
+              <td><span class="status-pill status-done">✓ Completed</span></td>
+              <td>
+                <div class="link-group">
+                  <a class="action-link link-pdf" href="./Lab05/Lab05_EEEEIU22089.pdf" target="_blank" rel="noopener">Open PDF Report</a>
+                  <a class="action-link link-folder" href="https://github.com/Ann1507200/DSD-Lab-EEEEIU22089/tree/main/Lab05" target="_blank" rel="noopener">Browse Folder ↗</a>
+                </div>
+              </td>
+            </tr>
+
+            <tr data-cat="mips">
+              <td class="lab-id">Lab 06</td>
+              <td>
+                <div class="lab-title">Multicycle MIPS Microprocessor (Ex 0–12)</div>
+                <div class="lab-sub">Moore FSM Controller (S0–S11), Unified Memory, Hardware Debugging Wrapper &amp; bne Extension (S12)</div>
+              </td>
+              <td>
+                <div class="deliverable-tags">
+                  <span class="tag">64 Verilog Files</span>
+                  <span class="tag">9 Quartus Projects</span>
+                  <span class="tag">9 .sof Bitstreams</span>
+                  <span class="tag">PDF + DOCX Report</span>
+                </div>
+              </td>
+              <td><span class="status-pill status-done">✓ Completed</span></td>
+              <td>
+                <div class="link-group">
+                  <a class="action-link link-pdf" href="./Lab06/Lab06_EEEEIU22089.pdf" target="_blank" rel="noopener">Open PDF Report</a>
+                  <a class="action-link link-folder" href="https://github.com/Ann1507200/DSD-Lab-EEEEIU22089/tree/main/Lab06" target="_blank" rel="noopener">Browse Folder ↗</a>
+                </div>
+              </td>
+            </tr>
+
+            <tr data-cat="mips">
+              <td class="lab-id">Lab 07</td>
+              <td>
+                <div class="lab-title">5-Stage Pipelined MIPS Processor (Ex 1–13)</div>
+                <div class="lab-sub">Incremental Pipeline Assembly, Forwarding, Load-Use Stalling, Branch Flushing &amp; Golden Model</div>
+              </td>
+              <td>
+                <div class="deliverable-tags">
+                  <span class="tag">61 Verilog Files</span>
+                  <span class="tag">mipsgold.py</span>
+                  <span class="tag">5 .sof Bitstreams</span>
+                  <span class="tag">PDF + DOCX Report</span>
+                </div>
+              </td>
+              <td><span class="status-pill status-done">✓ Completed</span></td>
+              <td>
+                <div class="link-group">
+                  <a class="action-link link-pdf" href="./Lab07/Lab07_EEEEIU22089.pdf" target="_blank" rel="noopener">Open PDF Report</a>
+                  <a class="action-link link-folder" href="https://github.com/Ann1507200/DSD-Lab-EEEEIU22089/tree/main/Lab07" target="_blank" rel="noopener">Browse Folder ↗</a>
+                </div>
+              </td>
+            </tr>
+
+            <tr data-cat="riscv">
+              <td class="lab-id">Lab 08</td>
+              <td>
+                <div class="lab-title">5-Stage Pipelined RISC-V (RV32I) Processor (Ex 0–18)</div>
+                <div class="lab-sub">Full RV32I Core, 200 Constrained-Random Tests (CPI 1.112), 18/18 Mutants Killed, bne &amp; jalr Extension</div>
+              </td>
+              <td>
+                <div class="deliverable-tags">
+                  <span class="tag">64 Verilog Files</span>
+                  <span class="tag">rvgold.py + Mutate</span>
+                  <span class="tag">6 .sof Bitstreams</span>
+                  <span class="tag">PDF + DOCX Report</span>
+                </div>
+              </td>
+              <td><span class="status-pill status-done">✓ Completed</span></td>
+              <td>
+                <div class="link-group">
+                  <a class="action-link link-pdf" href="./Lab08/Lab08_EEEEIU22089.pdf" target="_blank" rel="noopener">Open PDF Report</a>
+                  <a class="action-link link-folder" href="https://github.com/Ann1507200/DSD-Lab-EEEEIU22089/tree/main/Lab08" target="_blank" rel="noopener">Browse Folder ↗</a>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tools & Quick Run -->
+    <section class="bottom-grid">
+      <div class="card">
+        <div class="card-title">Tools &amp; Hardware Environment</div>
+        <ul class="tool-list">
+          <li><strong>HDLs:</strong> <span>Verilog-2001 (<span class="mono">.v</span>) and VHDL (<span class="mono">.vhd</span>)</span></li>
+          <li><strong>FPGA EDA:</strong> <span>Intel Quartus Prime Lite Edition 25.1std</span></li>
+          <li><strong>Simulation:</strong> <span>Icarus Verilog (<span class="mono">iverilog</span>/<span class="mono">vvp</span>) &amp; GTKWave</span></li>
+          <li><strong>Verification:</strong> <span>Python 3 golden models (<span class="mono">mipsgold.py</span>, <span class="mono">rvgold.py</span>), assemblers, and mutation analysis</span></li>
+          <li><strong>FPGA Boards:</strong> <span>Terasic DE2-115 (Cyclone IV E) &amp; DE10-Standard (Cyclone V SoC)</span></li>
+        </ul>
+        <div class="note-box">
+          <strong>Reproducibility Note:</strong> All Quartus <span class="mono">.qsf</span> project files across Labs 2–8 use portable relative paths, and memory initialization files (<span class="mono">.dat</span> / <span class="mono">.hex</span> / <span class="mono">riscvtest64.txt</span>) are co-located in each project folder.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Quick Verification Commands</div>
+        <p style="font-size: 0.86rem; color: var(--muted);">Clone the repository and run the automated simulation suites with Icarus Verilog:</p>
+        <pre class="code-block">git clone https://github.com/Ann1507200/DSD-Lab-EEEEIU22089.git
+cd DSD-Lab-EEEEIU22089
+
+# Lab 8: Full Pipelined RISC-V regression &amp; tests
+cd Lab08/code &amp;&amp; bash run_all.sh
+
+# Lab 3 HW: All 58 gate-level testbenches
+cd ../../Lab03_HW/DSD_Lab3_HW_EEEEIU22089 &amp;&amp; bash run.sh</pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>Trần Thị Tâm Đoan (EEEEIU22089)</strong> · Digital System Design Laboratory · School of Electrical Engineering, International University – VNU-HCMC · Fall 2026
+    </div>
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const rows = document.querySelectorAll('#lab-table tbody tr');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        rows.forEach(row => {
+          row.style.display = (filter === 'all' || row.dataset.cat === filter) ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
