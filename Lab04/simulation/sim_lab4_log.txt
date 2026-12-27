@@ -1,0 +1,70 @@
+=== Lab 04 Icarus Verilog Simulation Log ===
+adder: 1004 tests, 0 errors -> PASS
+testbench/tb_adder.v:26: $finish called at 1004000 (1ps)
+ERROR: src/rtl/imem.v:9: $readmemh: Unable to open lab4_prog.dat for reading.
+ok #0: ctl=000 a=0000000f b=000000f0 -> 00000000 z=1
+ok #1: ctl=000 a=ffffffff b=12345678 -> 12345678 z=0
+ok #2: ctl=001 a=0000000f b=000000f0 -> 000000ff z=0
+ok #3: ctl=001 a=00000000 b=00000000 -> 00000000 z=1
+ok #4: ctl=010 a=00000005 b=00000007 -> 0000000c z=0
+ok #5: ctl=010 a=ffffffff b=00000001 -> 00000000 z=1
+ok #6: ctl=010 a=7fffffff b=00000001 -> 80000000 z=0
+ok #7: ctl=110 a=0000000c b=00000005 -> 00000007 z=0
+ok #8: ctl=110 a=00000005 b=00000005 -> 00000000 z=1
+ok #9: ctl=110 a=00000005 b=0000000c -> fffffff9 z=0
+ok #10: ctl=111 a=00000003 b=00000005 -> 00000001 z=0
+ok #11: ctl=111 a=00000005 b=00000003 -> 00000000 z=1
+ok #12: ctl=111 a=ffffffff b=00000001 -> 00000001 z=0
+ok #13: ctl=111 a=00000001 b=ffffffff -> 00000000 z=1
+ok #14: ctl=111 a=80000000 b=7fffffff -> 00000001 z=0
+ok #15: ctl=111 a=7fffffff b=80000000 -> 00000000 z=1
+alu: 16 vectors, 0 errors -> PASS
+testbench/tb_alu.v:31: $finish called at 16000 (1ps)
+VCD info: dumpfile dmem.vcd opened for output.
+ok    mem[4] = 00000000
+ok    mem[4] = 00000037
+ok    mem[8] = 00000020
+ok    mem[252] = cafef00d
+ok    mem[5] = 00000037
+ok    mem[8] = 00000020
+dmem: 0 errors -> PASS
+testbench/tb_dmem.v:30: $finish called at 1414000 (1ps)
+VCD info: dumpfile flopenr.vcd opened for output.
+12000 q=00000000  qe=00000000  ok
+22000 q=00000004  qe=00000004  ok
+25000 q=00000004  qe=00000004  ok
+32000 q=00000044  qe=00000044  ok
+42000 q=00000088  qe=00000044  ok
+52000 q=00000088  qe=00000088  ok
+53000 q=00000000  qe=00000000  ok
+flopr/flopenr: 0 errors -> PASS
+testbench/tb_flopenr.v:27: $finish called at 53000 (1ps)
+mux2: 512 tests, 0 errors -> PASS
+testbench/tb_mux2.v:21: $finish called at 512000 (1ps)
+$0 = 00000000   $31 = 1f1f1f1f
+regfile: 0 errors -> PASS
+testbench/tb_regfile.v:33: $finish called at 358000 (1ps)
+imm=0005  signext=00000005  sl2=00000014         ok
+imm=7fff  signext=00007fff  sl2=0001fffc         ok
+imm=fff7  signext=fffffff7  sl2=ffffffdc         ok
+imm=8000  signext=ffff8000  sl2=fffe0000         ok
+imm=0001  signext=00000001  sl2=00000004         ok
+signext/sl2: 0 errors -> PASS
+testbench/tb_signext.v:25: $finish called at 5000 (1ps)
+VCD info: dumpfile fetch.vcd opened for output.
+  0  reset=1 en=1  pc=00000000  instr=20080020
+  1  reset=1 en=1  pc=00000000  instr=20080020
+  2  reset=0 en=1  pc=00000004  instr=20090037
+  3  reset=0 en=1  pc=00000008  instr=01098024
+  4  reset=0 en=1  pc=0000000c  instr=01098025
+  5  reset=0 en=1  pc=00000010  instr=ac100004
+  6  reset=0 en=0  pc=00000010  instr=ac100004
+  7  reset=0 en=0  pc=00000010  instr=ac100004
+  8  reset=0 en=1  pc=00000014  instr=ac080008
+  9  reset=0 en=1  pc=00000018  instr=01098820
+ 10  reset=0 en=1  pc=0000001c  instr=01099022
+ 11  reset=0 en=1  pc=00000020  instr=12320009
+ 12  reset=0 en=1  pc=00000024  instr=8c110004
+fetch: 0 errors -> PASS
+testbench/tb_fetch.v:25: $finish called at 140000 (1ps)
+ 13  reset=0 en=1  pc=00000028  instr=32320048

@@ -1,0 +1,7 @@
+PASS Ex1 one pulse per press and clear
+PASS Ex2 overlapping 1011: 3 hits, history BB
+PASS Ex3 six phases, durations and pedestrian shortening
+PASS Ex4 HELLO, pause and 28-character wrap
+PASS Ex5 record/play/append/full/clear/empty
+ALL VERILOG CHECKS PASSED
+DSD_Lab_GitHub_Repo/Lab03/testbench/tb_lab3_de10.v:94: $finish called at 42980000 (1ps)

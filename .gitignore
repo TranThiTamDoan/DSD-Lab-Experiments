@@ -28,7 +28,8 @@ Desktop.ini
 db/
 incremental_db/
 output_files/
-simulation/
+simulation/modelsim/
+simulation/questa/
 greybox_tmp/
 *.qws
 *.rpt

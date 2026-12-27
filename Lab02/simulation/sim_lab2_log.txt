@@ -1,0 +1,4 @@
+PASS Ex1 (hex7seg: 16/16 digits verified)
+PASS Ex2 (alu4: 2048/2048 exhaustive vectors verified — ADD/SUB/AND/OR/XOR/NOT/SHL/SHR + Z,C,V,N)
+=== LAB 02 VERIFICATION PASSED (0 ERRORS, 2064 VECTORS) ===
+DSD_Lab_GitHub_Repo/Lab02/testbench/tb_lab2.v:63: $finish called at 2080000 (1ps)

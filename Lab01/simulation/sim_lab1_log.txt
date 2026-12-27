@@ -1,0 +1,9 @@
+PASS Ex1 (All 7 Logic Gates: DF/BH/GL — 4/4 vectors)
+PASS Ex2 (Half Adder: DF/BH/GL — 4/4 vectors)
+PASS Ex3 (Full Adder: DF/BH/STRU — 8/8 vectors)
+PASS Ex4 (4-Bit Ripple Carry Adder: STRU/DF — 512/512 vectors)
+PASS Ex5 (2:1 MUX: DF/BH/GL — 8/8 vectors)
+PASS Ex6 (4:1 MUX: DF/BH/STRU — 64/64 vectors)
+PASS Ex7 (16:1 Structural MUX — 32/32 channel checks)
+=== LAB 01 ALL TESTS PASSED (0 ERRORS, 632 VECTORS VERIFIED) ===
+DSD_Lab_GitHub_Repo/Lab01/testbench/tb_lab1.v:123: $finish called at 900000 (1ps)

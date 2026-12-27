@@ -1,0 +1,3 @@
+WARNING: src/src/imem.v:9: $readmemh(memfile.dat): Not enough words in the file for the requested range [0:63].
+Simulation succeeded (cycle 22)
+testbench/testbench.v:23: $finish called at 245000 (1ps)
